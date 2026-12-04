@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an appointment - Haripur Hospital</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/appointment.css">
+    <link rel="stylesheet" href="css/doctor-selection.css">
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Adjust blog hero section to account for fixed navbar */
+        .blog-hero {
+            padding-top: 80px; /* Add padding to prevent content from going under navbar */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Haripur Hospital Logo" id="logo">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <script src="js/main.js"></script>
+                <script src="js/appointment.js"></script>
+                <li><a href="appointment.html">Appointment</a></li>
+                <li><a href="social.html">Social Media</a></li>
+                <li><a href="gallery.html">gallery</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="appointment-container">
+        <h1>Book Your Appointment</h1>
+        
+        <div class="admin-button-container" style="text-align: right; margin-bottom: 20px;">
+            <button onclick="window.location.href='appointments-login.html'" class="admin-btn" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Show Appointments</button>
+        </div>
+
+        <div class="appointment-section">
+            <h2>Select Department</h2>
+            <div class="appointment-types">
+                <div class="appointment-card active">
+                    <div class="card-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Cardiology</h3>
+                        <p>Heart & Vascular Care</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Neurology</h3>
+                        <p>Brain & Nerve Care</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <div class="card-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Orthopedics</h3>
+                        <p>Bone & Joint Care</p>
+                    </div>
+                </div>
+                
+                <div class="appointment-card">
+                    <div class="card-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>General Medicine</h3>
+                        <p>Primary Care</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="appointment-section">
+            <h2>Select Doctor</h2>
+            <div class="doctor-selection">
+                <!-- Cardiology Doctors -->
+                <div class="doctor-group" data-department="Cardiology">
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Sarah Johnson</h3>
+                            <p>Cardiologist</p>
+                            <p class="availability">Available: Mon, Wed, Fri</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Michael Chen</h3>
+                            <p>Heart Specialist</p>
+                            <p class="availability">Available: Tue, Thu, Sat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neurology Doctors -->
+                <div class="doctor-group" data-department="Neurology">
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Emily Brown</h3>
+                            <p>Neurologist</p>
+                            <p class="availability">Available: Mon, Tue, Thu</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. David Wilson</h3>
+                            <p>Brain Specialist</p>
+                            <p class="availability">Available: Wed, Fri, Sat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orthopedics Doctors -->
+                <div class="doctor-group" data-department="Orthopedics">
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Robert Taylor</h3>
+                            <p>Orthopedic Surgeon</p>
+                            <p class="availability">Available: Mon, Wed, Fri</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Lisa Martinez</h3>
+                            <p>Joint Specialist</p>
+                            <p class="availability">Available: Tue, Thu, Sat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- General Medicine Doctors -->
+                <div class="doctor-group" data-department="General Medicine">
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. James Anderson</h3>
+                            <p>General Physician</p>
+                            <p class="availability">Available: Mon-Sat</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="doctor-content">
+                            <h3>Dr. Maria Garcia</h3>
+                            <p>Family Medicine</p>
+                            <p class="availability">Available: Mon-Fri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="appointment-section">
+            <h2>Select Date & Time</h2>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav prev"><i class="fas fa-chevron-left"></i></button>
+                    <h3>April 2024</h3>
+                    <button class="calendar-nav next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <span>SUN</span>
+                        <span>MON</span>
+                        <span>TUE</span>
+                        <span>WED</span>
+                        <span>THU</span>
+                        <span>FRI</span>
+                        <span>SAT</span>
+                    </div>
+                    <div class="calendar-days">
+                        <!-- Calendar days will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-slots">
+                <div class="time-slot">9:00 AM</div>
+                <div class="time-slot">9:30 AM</div>
+                <div class="time-slot">10:00 AM</div>
+                <div class="time-slot active">10:30 AM</div>
+                <div class="time-slot">11:00 AM</div>
+                <div class="time-slot">11:30 AM</div>
+                <div class="time-slot">12:00 PM</div>
+                <div class="time-slot">12:30 PM</div>
+                <div class="time-slot">1:00 PM</div>
+                <div class="time-slot">1:30 PM</div>
+                <div class="time-slot">2:00 PM</div>
+                <div class="time-slot">2:30 PM</div>
+            </div>
+        </div>
+
+        <div class="appointment-section">
+            <h2>Your Information</h2>
+            <form id="appointmentForm" class="appointment-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Additional Notes</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Any specific concerns or requirements?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="notification-modal">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="notificationTitle">Success!</h3>
+            <p id="notificationMessage">Your appointment has been booked successfully.</p>
+            <button class="notification-close">Close</button>
+        </div>
+    </div>
+
+    <style>
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .notification-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .notification-icon.success {
+            color: #4CAF50;
+        }
+
+        .notification-icon.error {
+            color: #f44336;
+        }
+
+        .notification-content h3 {
+            margin: 0 0 1rem 0;
+            color: #333;
+        }
+
+        .notification-content p {
+            margin: 0 0 1.5rem 0;
+            color: #666;
+        }
+
+        .notification-close {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .notification-close:hover {
+            background-color: #45a049;
+        }
+    </style>
+
+    <script>
+        // Global variables for calendar
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        // Navigation toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Calendar functionality
+        function generateCalendar() {
+            const daysContainer = document.querySelector('.calendar-days');
+            const monthDisplay = document.querySelector('.calendar-header h3');
+
+            function updateCalendar() {
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const startingDay = firstDay.getDay();
+                const totalDays = lastDay.getDate();
+                
+                // Update month display
+                const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                                  'July', 'August', 'September', 'October', 'November', 'December'];
+                monthDisplay.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+                
+                let html = '';
+                
+                // Add empty cells for days before the first day of the month
+                for (let i = 0; i < startingDay; i++) {
+                    html += '<span class="empty"></span>';
+                }
+                
+                // Add days of the month
+                const today = new Date();
+                for (let day = 1; day <= totalDays; day++) {
+                    const isToday = day === today.getDate() && 
+                                  currentMonth === today.getMonth() && 
+                                  currentYear === today.getFullYear();
+                    html += `<span class="${isToday ? 'today' : ''}">${day}</span>`;
+                }
+                
+                daysContainer.innerHTML = html;
+                
+                // Add click event listeners to days
+                document.querySelectorAll('.calendar-days span:not(.empty)').forEach(day => {
+                    day.addEventListener('click', () => {
+                        document.querySelectorAll('.calendar-days span').forEach(d => 
+                            d.classList.remove('selected'));
+                        day.classList.add('selected');
+                    });
+                });
+            }
+
+            // Initialize calendar
+            updateCalendar();
+
+            // Add month navigation
+            document.querySelector('.calendar-nav.prev').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                updateCalendar();
+            });
+
+            document.querySelector('.calendar-nav.next').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                updateCalendar();
+            });
+
+            return updateCalendar; // Return the update function
+        }
+
+        // Initialize calendar and get the update function
+        const updateCalendar = generateCalendar();
+
+        // Add click handlers for appointment types with visual feedback
+        document.querySelectorAll('.appointment-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.appointment-card').forEach(c => {
+                    c.classList.remove('active');
+                    c.style.transform = 'none';
+                });
+                card.classList.add('active');
+                card.style.transform = 'translateY(-2px)';
+            });
+        });
+
+        // Add click handlers for time slots with visual feedback
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', () => {
+                document.querySelectorAll('.time-slot').forEach(s => {
+                    s.classList.remove('active');
+                    s.style.transform = 'none';
+                });
+                slot.classList.add('active');
+                slot.style.transform = 'translateY(-2px)';
+            });
+        });
+        // Add notification system
+        function showNotification(title, message, isSuccess = true) {
+            const modal = document.getElementById('notificationModal');
+            const titleEl = document.getElementById('notificationTitle');
+            const messageEl = document.getElementById('notificationMessage');
+            const icon = modal.querySelector('.notification-icon i');
+            
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            if (isSuccess) {
+                icon.className = 'fas fa-check-circle';
+                icon.parentElement.className = 'notification-icon success';
+            } else {
+                icon.className = 'fas fa-exclamation-circle';
+                icon.parentElement.className = 'notification-icon error';
+            }
+            
+            modal.style.display = 'flex';
+            
+            // Close modal when clicking the close button
+            modal.querySelector('.notification-close').onclick = () => {
+                modal.style.display = 'none';
+            };
+            
+            // Close modal when clicking outside
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+
+        // Update form submission code
+        document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            console.log('Form submission started');
+            
+            const selectedDepartment = document.querySelector('.appointment-card.active h3')?.textContent;
+            const selectedDate = document.querySelector('.calendar-days span.selected')?.textContent;
+            const selectedTime = document.querySelector('.time-slot.active')?.textContent;
+            
+            console.log('Selected values:', {
+                department: selectedDepartment,
+                date: selectedDate,
+                time: selectedTime
+            });
+            
+            // Validate selections with more detailed error messages
+            if (!selectedDepartment) {
+                showNotification('Error', 'Please select a department for your appointment.', false);
+                return;
+            }
+            if (!selectedDate) {
+                showNotification('Error', 'Please select a date from the calendar.', false);
+                return;
+            }
+            if (!selectedTime) {
+                showNotification('Error', 'Please select a time slot for your appointment.', false);
+                return;
+            }
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            console.log('Form values:', {
+                name,
+                email,
+                phone,
+                message
+            });
+
+            // Validate form fields
+            if (!name || !email || !phone) {
+                showNotification('Error', 'Please fill in all required fields (Name, Email, and Phone).', false);
+                return;
+            }
+
+            // Create a proper date object
+            const appointmentDate = new Date(2024, currentMonth, parseInt(selectedDate));
+            if (isNaN(appointmentDate.getTime())) {
+                showNotification('Error', 'Invalid date selected. Please try again.', false);
+                return;
+            }
+
+            const formData = {
+                name: name,
+                email: email,
+                phone: phone,
+                message: message,
+                department: selectedDepartment,
+                date: appointmentDate.toISOString(),
+                time: selectedTime,
+                doctor: "Dr. Smith" // Default doctor for now
+            };
+
+            console.log('Submitting appointment data:', formData);
+
+            // Show loading state
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Booking...';
+            submitBtn.disabled = true;
+
+            try {
+                console.log('Attempting to connect to server...');
+                const response = await fetch('/api/v1/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                console.log('Server response received:', {
+                    status: response.status,
+                    statusText: response.statusText
+                });
+                
+                let responseData;
+                try {
+                    responseData = await response.json();
+                    console.log('Server response data:', responseData);
+                } catch (jsonError) {
+                    console.error('Error parsing JSON response:', jsonError);
+                    throw new Error('Invalid server response');
+                }
+
+                if (response.ok) {
+                    showNotification('Success', 'Your appointment has been booked successfully!');
+                    // Reset form
+                    document.getElementById('appointmentForm').reset();
+                    // Reset selections
+                    document.querySelectorAll('.appointment-card').forEach(card => {
+                        card.classList.remove('active');
+                        card.style.transform = 'none';
+                    });
+                    document.querySelectorAll('.calendar-days span').forEach(span => {
+                        span.classList.remove('selected');
+                    });
+                    document.querySelectorAll('.time-slot').forEach(slot => {
+                        slot.classList.remove('active');
+                        slot.style.transform = 'none';
+                    });
+                    // Reset calendar to current month
+                    currentMonth = new Date().getMonth();
+                    currentYear = new Date().getFullYear();
+                    updateCalendar();
+                } else {
+                    console.error('Server error:', responseData);
+                    showNotification('Error', responseData.message || 'Failed to book appointment. Please try again.', false);
+                }
+            } catch (error) {
+                console.error('Network error:', error);
+                console.error('Error details:', error.message);
+                showNotification('Error', 'Unable to connect to the server. Please check your internet connection and try again.', false);
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Add a test function to verify the server connection
+        async function testServerConnection() {
+            try {
+                console.log('Testing server connection...');
+                const response = await fetch('http://localhost:8080/api/v1/appointments', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                console.log('Server connection test response:', response.status);
+                return response.ok;
+            } catch (error) {
+                console.error('Server connection test failed:', error);
+                return false;
+            }
+        }
+
+        // Test server connection when page loads
+        window.addEventListener('load', async () => {
+            const isServerConnected = await testServerConnection();
+            if (!isServerConnected) {
+                showNotification('Warning', 'Unable to connect to the server. Please make sure the server is running on port 8080.', false);
+            }
+        });
+    </script>
+    <script>
+        AOS.init();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize theme switcher
+            initializeThemeSwitcher();
+
+            // Initialize calendar
+            let currentMonth = new Date().getMonth();
+            let currentYear = new Date().getFullYear();
+            updateCalendar();
+
+            // Add click event listeners
+            document.querySelectorAll('.appointment-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.appointment-card').forEach(c => {
+                        c.classList.remove('active');
+                        c.style.transform = 'none';
+                    });
+                    this.classList.add('active');
+                    this.style.transform = 'scale(1.05)';
+                });
+            });
+
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('active');
+                        s.style.transform = 'none';
+                    });
+                    this.classList.add('active');
+                    this.style.transform = 'scale(1.05)';
+                });
+            });
+
+            // Test server connection when page loads
+            async function testServerConnection() {
+                try {
+                    console.log('Testing server connection...');
+                    const response = await fetch('http://localhost:8080/api/v1/appointments', {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    console.log('Server connection test response:', response.status);
+                    return response.ok;
+                } catch (error) {
+                    console.error('Server connection test failed:', error);
+                    return false;
+                }
+            }
+
+            window.addEventListener('load', async () => {
+                const isServerConnected = await testServerConnection();
+                if (!isServerConnected) {
+                    showNotification('Warning', 'Unable to connect to the server. Please make sure the server is running on port 8080.', false);
+                }
+            });
+        });
+    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/appointment.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize AOS after script is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init();
+        });
+    </script>
+</body>
+</html>

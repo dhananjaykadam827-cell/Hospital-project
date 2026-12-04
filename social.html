@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media - ModernCare Hospital</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- CSS -->
+    <!-- Add the main style.css first -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/social.css">
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Spline Viewer -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.79/build/spline-viewer.js"></script>
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#2196F3">
+
+    <style>
+        /* Fix for spline viewer */
+        .social-hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        spline-viewer {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            color: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 20vh;
+        }
+
+        /* Fix for navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #2196F3;
+        }
+
+        .cta-button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #1976D2;
+        }
+
+        /* Mobile navigation */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 30px;
+            height: 3px;
+            background: #333;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        /* Fix for social feed section */
+        .social-feed {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feed-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Fix for social links section */
+        .social-links-section {
+            padding: 4rem 2rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Social Links Section */
+.social-links-section {
+    padding: 80px 20px;
+    background: #f9f9f9;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.social-links-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.social-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-card i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: inherit;
+}
+
+.social-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.social-card p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* Hover Effects */
+.social-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Platform-specific colors */
+.facebook i { color: #3b5998; }
+.twitter i { color: #1da1f2; }
+.instagram i { color: #e1306c; }
+.linkedin i { color: #0077b5; }
+
+    /* Social Feed Section */
+.social-feed {
+    padding: 80px 20px;
+    background-color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.social-feed h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Feed Item */
+.feed-item {
+    background: #fefefe;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.feed-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Feed Header */
+.feed-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+/* Feed Image */
+.feed-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Feed Content */
+.feed-content {
+    padding: 15px;
+}
+
+.feed-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.feed-actions i {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.feed-actions i:hover {
+    color: #e91e63;
+}
+
+/* Feed Text */
+.feed-text {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.4;
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Haripur Hospital Logo" id="logo">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="appointment.html">Appointment</a></li>
+                <li><a href="social.html">Social Media</a></li>
+                <li><a href="gallery.html"> Gallery</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="contact.html" class="btn btn-primary">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Theme Toggle Button -->
+   
+
+    <!-- Hero Section with Spline -->
+    <section class="social-hero">
+        <spline-viewer 
+            url="https://prod.spline.design/INeLAsStSdFbfB9I/scene.splinecode"
+            loading-anim="true"
+            auto-rotate="0"
+            zoom="0"
+            pan="0"
+            touch-handler="0"
+            mouse-handler="0">
+        </spline-viewer>
+        <div class="hero-content">
+            <h1 data-aos="fade-up">Connect With Us</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Join our vibrant community and stay updated with the latest healthcare insights.</p>
+        </div>
+    </section>
+
+    <!-- Social Media Feed Section -->
+    <section class="social-feed">
+        <div class="container">
+            <h2 data-aos="fade-up">Latest Updates</h2>
+            <div class="feed-grid">
+                <!-- Instagram-like Posts -->
+                <div class="feed-item" data-aos="fade-up">
+                    <div class="feed-header">
+                        <img src="https://images.pexels.com/photos/840996/pexels-photo-840996.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="ModernCare" class="profile-pic">
+                        <span>@moderncare_hospital</span>
+                    </div>
+                    <div class="feed-image">
+                        <img src="https://images.pexels.com/photos/5426402/pexels-photo-5426402.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Hospital Update">
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-actions">
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-comment"></i>
+                            <i class="fas fa-share"></i>
+                        </div>
+                        <p class="feed-text">Introducing our new state-of-the-art MRI facility! 🏥 #Healthcare #Innovation</p>
+                    </div>
+                </div>
+
+                <div class="feed-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feed-header">
+                        <img src="https://images.pexels.com/photos/840996/pexels-photo-840996.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="ModernCare" class="profile-pic">
+                        <span>@moderncare_hospital</span>
+                    </div>
+                    <div class="feed-image">
+                        <img src="https://images.pexels.com/photos/5426402/pexels-photo-5426402.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Doctor Team">
+                    </div>
+                    <div class="feed-content">
+                        <div class="feed-actions">
+                            <i class="fas fa-heart"></i>
+                            <i class="fas fa-comment"></i>
+                            <i class="fas fa-share"></i>
+                        </div>
+                        <p class="feed-text">Meet our dedicated team of healthcare professionals! 👨‍⚕️👩‍⚕️ #HealthcareHeroes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Links Section -->
+    <section class="social-links-section">
+        <div class="container">
+            <h2 data-aos="fade-up">Follow Us</h2>
+            <div class="social-grid">
+                <a href="#" class="social-card facebook" data-aos="fade-up">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <p>Join our community of 50K+ followers</p>
+                </a>
+                <a href="#" class="social-card twitter" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fab fa-twitter"></i>
+                    <h3>Twitter</h3>
+                    <p>Get real-time updates</p>
+                </a>
+                <a href="#" class="social-card instagram" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <p>See behind the scenes</p>
+                </a>
+                <a href="#" class="social-card linkedin" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>LinkedIn</h3>
+                    <p>Connect professionally</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>ModernCare Hospital is committed to providing exceptional healthcare services with a focus on patient comfort and well-being.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="social.html">Social</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="https://x.com/Haripurhospital?t=2VJjP0IRfQA_kuJxZCbmXw&s=09"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+
+                    </div>
+                </div>
+                <div class="footer-section">
+                    
+                    
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ModernCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        const themeToggleBtn = document.querySelector('.theme-toggle');
+    const logo = document.getElementById('logo');
+
+    let darkMode = false;
+
+    themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        darkMode = !darkMode;
+        logo.src = darkMode ? 'images/2.png' : 'images/1.png';
+    });
+    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

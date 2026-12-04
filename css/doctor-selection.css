@@ -1,0 +1,80 @@
+/* Doctor Selection Styles */
+.doctor-selection {
+    margin-top: 2rem;
+}
+
+.doctor-group {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.doctor-group.active {
+    display: grid;
+}
+
+.doctor-card {
+    background: var(--card-background);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.doctor-card.active {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+}
+
+.doctor-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-icon i {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.doctor-content h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.doctor-content p {
+    margin: 0.5rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.doctor-content .availability {
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    margin-top: 0.5rem;
+}
+
+/* Dark mode styles */
+[data-theme="dark"] .doctor-card {
+    background: var(--bg-color-dark);
+}
+
+[data-theme="dark"] .doctor-card.active {
+    background: var(--primary-light);
+}

@@ -1,0 +1,192 @@
+/* Social Media Hero Section */
+.social-hero {
+    margin-top: 80px;
+    height: 40vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/social-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.social-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.social-hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Social Media Grid */
+.social-grid {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.social-grid .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-5px);
+}
+
+.social-header {
+    padding: 20px;
+    background: #2196F3;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.social-header i {
+    font-size: 24px;
+}
+
+.social-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.social-content {
+    padding: 20px;
+    height: 500px;
+    overflow: hidden;
+}
+
+/* Social Media Specific Styles */
+.facebook .social-header {
+    background: #1877F2;
+}
+
+.twitter .social-header {
+    background: #1DA1F2;
+}
+
+.instagram .social-header {
+    background: #E4405F;
+}
+
+.youtube .social-header {
+    background: #FF0000;
+}
+
+/* Newsletter Section */
+.newsletter {
+    padding: 80px 0;
+    background: #2196F3;
+    color: white;
+    text-align: center;
+}
+
+.newsletter-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.newsletter-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+}
+
+.subscribe-btn {
+    padding: 15px 30px;
+    background: white;
+    color: #2196F3;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.subscribe-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .social-grid .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .social-hero {
+        height: 30vh;
+        margin-top: 60px;
+    }
+
+    .social-hero h1 {
+        font-size: 2rem;
+    }
+
+    .social-hero p {
+        font-size: 1rem;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .subscribe-btn {
+        width: 100%;
+    }
+}
+
+/* Social Media Feed Responsive */
+.fb-feed,
+.twitter-feed,
+.instagram-feed,
+.youtube-channel {
+    width: 100%;
+    height: 100%;
+}
+
+.fb-feed iframe,
+.twitter-feed iframe,
+.instagram-feed iframe,
+.youtube-channel iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+} 

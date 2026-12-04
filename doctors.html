@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - Haripur Hospital</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/doctors.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        /* Navbar styles */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #007bff;
+        }
+
+        .nav-links .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                transition: 0.3s;
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-toggle.active span:first-child {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:last-child {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        /* Hero section styles */
+        .doctors-hero {
+            padding-top: 80px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .doctors-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctors-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-doctors {
+            margin-top: 2rem;
+        }
+
+        .search-doctors input {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            margin-right: 1rem;
+        }
+
+        .search-doctors button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Additional navbar styles */
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Haripur Hospital Logo" id="logo">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="appointment.html">Appointment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin-appointments.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="doctors-hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Our Expert Doctors</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Meet our team of experienced and dedicated healthcare professionals who are committed to providing the best medical care.</p>
+        </div>
+    </section>
+
+    <!-- Doctors Grid -->
+    <section class="doctors-grid">
+        <!-- Doctor 2 -->
+        <div class="doctor-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="doctor-image">
+                <img src="images/113.jpg" alt="Dr. Bharat Atpadkar">
+                <div class="doctor-overlay"></div>
+            </div>
+            <div class="doctor-info">
+                <h3 class="doctor-name">Dr. Bharat Atpadkar</h3>
+                <p class="doctor-specialty">Neurologist</p>
+                <p class="doctor-description">Expert in treating neurological disorders and brain-related conditions.</p>
+                <div class="doctor-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">12+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10000+</div>
+                        <div class="stat-label">Patients Treated</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                <div class="doctor-actions">
+                    <button class="doctor-btn doctor-btn-primary" onclick="showDoctorDetails(2)">View Profile</button>
+                    <button class="doctor-btn doctor-btn-secondary" onclick="window.location.href='appointment.html'">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Details Modal -->
+    <div id="doctorModal" class="doctor-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalDoctorName"></h2>
+                <span class="modal-close" onclick="closeDoctorDetails()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modalDoctorImage" class="modal-image" src="" alt="">
+                <div class="modal-info">
+                    <div class="modal-section">
+                        <h3>Specialization</h3>
+                        <p id="modalSpecialty"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Experience</h3>
+                        <p id="modalExperience"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Education</h3>
+                        <p id="modalEducation"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h3>Publications</h3>
+                        <p id="modalPublications"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Haripur Hospital is committed to providing the highest quality healthcare services to our patients.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="doctors.html">Doctors</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="appointment.html">Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> RHX4+Q3Q, Haripur Rd, Ram Nagar, Haripur, Sangli, Maharashtra 416416</li>
+                        <li><i class="fas fa-phone"></i> +91 9021962927</li>
+                        <li><i class="fas fa-envelope"></i> info@Haripur.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16at3crP3B/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://x.com/Haripurhospital?t=2VJjP0IRfQA_kuJxZCbmXw&s=09"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=xstou9p"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Haripur Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Button -->
+    <a href="emergency.html" class="emergency-btn">
+        <i class="fas fa-ambulance"></i>
+        Emergency
+    </a>
+
+    <!-- Chatbot Root -->
+    <div id="chatbot-root"></div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Contact Us</h2>
+            <form class="contact-form" data-aos="fade-up">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/doctors.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.nav-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+       
+    const themeToggleBtn = document.querySelector('.theme-toggle');
+    const logo = document.getElementById('logo');
+    
+
+    let darkMode = false;
+
+    themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        darkMode = !darkMode;
+        logo.src = darkMode ? 'images/1.png' : 'images/2.png';
+
+        document.body.classList.toggle('dark-theme');
+        darkMode = !darkMode;
+        logo.src = darkMode ? 'images/1.png' : 'images/2.png';
+
+    });
+
+    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        navToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

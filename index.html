@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haripur Hospital - Your Health, Our Priority</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Theme Switcher -->
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    
+    <!-- Theme Color -->
+    
+    <meta name="theme-color" content="#2196F3">
+    <style>
+        .nav-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #333;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Haripur Hospital Logo" id="logo">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="appointment.html">Appointment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="admin-appointments.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-aos="fade-up">Welcome to Haripur Hospital</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Your trusted partner in healthcare, providing world-class medical services with compassion and excellence.</p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="400">
+                <a href="appointment.html" class="btn btn-primary">Schedule a Visit</a>
+                <a href="social.html" class="btn btn-secondary">Social Media</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Medical Symbol Section -->
+    <section class="medical-3d">
+        <div class="container">
+            <div class="medical-3d-wrapper">
+                <div id="medical-canvas" data-aos="fade-up"></div>
+                <div class="medical-3d-content" data-aos="fade-left">
+                    <h2>Modern Healthcare</h2>
+                    <p>Experience the future of medical care with our cutting-edge technology and expert professionals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+        <div class="container">
+            <div class="actions-grid">
+                <a href="doctors.html" class="action-card" data-aos="fade-up">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Find a Doctor</h3>
+                    <p>Book an appointment with our experienced doctors</p>
+                </a>
+                <a href="/appointment" class="action-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-video"></i>
+                    <h3>Online Consultation</h3>
+                    <p>Get medical advice from the comfort of your home</p>
+                </a>
+                <a href="/blog" class="action-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-blog"></i>
+                    <h3>Health Blog</h3>
+                    <p>Stay informed with the latest healthcare insights</p>
+                </a>
+                <a href="/social" class="action-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Social Media</h3>
+                    <p>Connect with us on social media for updates and news</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="highlights">
+        <div class="container">
+            <h2 class="text-center mb-4" data-aos="fade-up">Why Choose Us</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card" data-aos="fade-up">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Expert Doctors</h3>
+                    <p>Our team of experienced doctors provides the best medical care.</p>
+                </div>
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Modern Facilities</h3>
+                    <p>State-of-the-art medical equipment and comfortable environment.</p>
+                </div>
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Service</h3>
+                    <p>Round-the-clock medical assistance and emergency care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="text-center mb-4" data-aos="fade-up">What Our Patients Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-content">
+                        <p>"The doctors and staff at Haripur are very professional and caring. I had a great experience during my treatment."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/testimonial1.jpg" alt="Patient">
+                        <div>
+                            <h4>anant patil</h4>
+                            <p>Patient</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-content">
+                        <p>"Haripur has the best facilities and the most experienced doctors. I highly recommend this hospital."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/testimonial2.jpg" alt="Patient">
+                        <div>
+                            <h4>vishal mali</h4>
+                            <p>Patient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <!-- <section class="contact">
+        <div class="container">
+            <h2 class="text-center mb-4" data-aos="fade-up">Contact Us</h2>
+            <form class="contact-form" data-aos="fade-up" action="/api/v1/contact" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Haripur Hospital is committed to providing the highest quality healthcare services to our patients.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/doctors">Doctors</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/appointment">Appointment</a></li>
+                        <li><a href="/social">Social Media</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Patient Services</h3>
+                    <ul>
+                        <li><a href="patient-portal.html">Patient Portal</a></li>
+                        <li><a href="medical-records.html">Medical Records</a></li>
+                        <li><a href="prescriptions.html">Prescriptions</a></li>
+                        <li><a href="appointment-history.html">Appointment History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> RHX4+Q3Q, Haripur Rd, Ram Nagar, Haripur, Sangli, Maharashtra 416416</li>
+                        <li><i class="fas fa-phone"></i> +91 9021962927</li>
+                        <li><i class="fas fa-envelope"></i> info@Haripur.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/16at3crP3B/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://x.com/Haripurhospital?t=2VJjP0IRfQA_kuJxZCbmXw&s=09"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=xstou9p"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Haripur Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Button -->
+    <a href="emergency.html" class="emergency-btn">
+        <i class="fas fa-ambulance"></i>
+        Gallery
+    </a>
+
+    <!-- Chatbot Root -->
+    <div id="chatbot-root"></div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Contact Us</h2>
+            <form class="contact-form" data-aos="fade-up">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.querySelector('.contact-form').addEventListener('submit', async function (e) {
+            e.preventDefault(); // prevent page reload
+    
+            const form = e.target;
+    
+            const formData = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone?.value || '', // Optional, in case phone field exists
+                message: form.message.value
+            };
+    
+            try {
+                const response = await fetch('/api/v1/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+    
+                const result = await response.json();
+    
+                if (response.ok) {
+                    alert('Message sent successfully!');
+                    form.reset();
+                    // Optional: close modal if you want
+                    const contactModal = document.querySelector('#contactModal');
+                    if (contactModal && contactModal.style) {
+                        contactModal.style.display = 'none';
+                    }
+                } else {
+                    alert('Error: ' + (result.message || 'Something went wrong.'));
+                }
+            } catch (err) {
+                alert('Failed to send message. Please try again later.');
+                console.error(err);
+            }
+        });
+    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/medical-3d.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
